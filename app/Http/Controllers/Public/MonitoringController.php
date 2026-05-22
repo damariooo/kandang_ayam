@@ -23,12 +23,12 @@ class MonitoringController extends Controller
             ->latest()
             ->get();
 
-        return view('Public.monitoring.index', compact('kandangs'));
+        return view('public.monitoring.index', compact('kandangs'));
     }
 
     public function create()
     {
-        return view('Public.monitoring.create');
+        return view('public.monitoring.create');
     }
 
     public function store(Request $request)
@@ -81,7 +81,7 @@ class MonitoringController extends Controller
         $kandang = Kandang::where('user_id', auth()->id())
             ->findOrFail($id);
 
-        return view('Public.monitoring.edit', compact('kandang'));
+        return view('public.monitoring.edit', compact('kandang'));
     }
 
     public function update(Request $request, $id)
